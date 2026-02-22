@@ -1,0 +1,1014 @@
+
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>京阪買爆八日遊</title>
+    <!-- Google Fonts: Noto Sans TC & Noto Serif TC for elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        lux: {
+                            bg: '#F9F9F9',
+                            card: '#FFFFFF',
+                            black: '#121212',
+                            dark: '#2A2A2A',
+                            gray: '#8E8E93',
+                            light: '#E5E5EA',
+                            gold: '#C5A880',
+                            goldLight: '#F2EBE1',
+                        }
+                    },
+                    boxShadow: {
+                        'lux': '0 8px 30px -10px rgba(0,0,0,0.06)',
+                        'lux-float': '0 20px 40px -10px rgba(197, 168, 128, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F9F9F9;
+            color: #121212;
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .tab-content { display: none; animation: fadeIn 0.3s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-item { transition: all 0.3s ease; opacity: 0.35; }
+        .nav-item.active { opacity: 1; color: #C5A880; transform: translateY(-3px); }
+        
+        /* Glass effect */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0,0,0,0.03);
+        }
+        .modal-overlay {
+            background-color: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Calculator Active State */
+        .calc-btn:active { background-color: #E5E5EA !important; transform: scale(0.95); }
+        .calc-btn-op:active { background-color: #A68A64 !important; transform: scale(0.95); }
+
+        /* Floating Button Animation */
+        .fab-btn { transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .fab-btn:active { transform: scale(0.9); }
+    </style>
+</head>
+<body class="antialiased flex flex-col h-screen overflow-hidden relative">
+
+    <!-- Header -->
+    <header class="glass-header pt-safe px-6 py-4 flex justify-center items-center shrink-0 z-20 relative shadow-sm">
+        <div class="text-center">
+            <span class="text-[10px] tracking-[0.2em] text-lux-gold uppercase font-bold block mb-1">Shopping Spree</span>
+            <h1 class="text-xl font-black tracking-widest text-lux-black font-serif">京阪買爆八日遊</h1>
+        </div>
+    </header>
+
+    <!-- Main Scrollable Content Area -->
+    <main class="flex-1 overflow-y-auto overflow-x-hidden relative pb-24" id="main-scroll-area">
+        
+        <!-- ==================== TAB 1: PLAN (行程表) ==================== -->
+        <section id="tab-plan" class="tab-content active max-w-lg mx-auto p-4 flex flex-col min-h-full">
+            
+            <!-- Day Selector -->
+            <div class="flex overflow-x-auto no-scrollbar space-x-3 mb-6 pb-2 items-center" id="day-selector">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Title & Weather Area -->
+            <div id="day-header-container" class="mb-6">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Timeline Container -->
+            <div id="timeline-container" class="space-y-4 flex-1">
+                <!-- Populated by JS -->
+            </div>
+            
+            <!-- Unified Long Button (Bottom) -->
+            <div class="mt-8 pt-4 pb-2">
+                <button onclick="openEditModal(activeDay, -1)" class="w-full bg-lux-black text-white font-bold py-4 rounded-2xl shadow-lux hover:bg-lux-dark active:scale-[0.98] transition-all duration-300 tracking-widest text-sm flex justify-center items-center">
+                    <i class="fas fa-plus mr-2"></i> 新增行程
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: GUIDE (深度導覽) ==================== -->
+        <section id="tab-guide" class="tab-content max-w-lg mx-auto p-4 space-y-6">
+            <div class="px-2 mb-4">
+                <h2 class="text-3xl font-serif font-black text-lux-black">Guides</h2>
+                <p class="text-xs text-lux-gray tracking-widest uppercase mt-1">購物與交通攻略</p>
+            </div>
+            
+            <!-- Guides -->
+            <article class="bg-lux-card rounded-3xl shadow-lux p-6 border border-lux-light/50">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 rounded-full bg-lux-goldLight text-lux-gold flex items-center justify-center mr-4">
+                        <i class="fas fa-file-invoice-dollar text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-lux-black font-serif">日本退稅教戰</h3>
+                        <span class="text-[10px] bg-lux-black text-white px-2 py-0.5 rounded uppercase tracking-widest font-bold">Must Read</span>
+                    </div>
+                </div>
+                <ul class="text-sm text-lux-dark space-y-3 leading-relaxed">
+                    <li class="flex items-start"><i class="fas fa-check text-lux-gold mt-1 mr-3"></i> <span>同一店家單日滿 <b>5,000 日圓</b> (未稅) 可退 10%。</span></li>
+                    <li class="flex items-start"><i class="fas fa-check text-lux-gold mt-1 mr-3"></i> <span>藥妝零食結帳後會封入免稅袋，<b>離開日本前絕不能拆</b>，否則海關查驗需補稅。</span></li>
+                    <li class="flex items-start"><i class="fas fa-check text-lux-gold mt-1 mr-3"></i> <span>百貨公司通常收 1.55% 手續費。需預留充裕時間排隊。</span></li>
+                </ul>
+            </article>
+
+            <article class="bg-lux-card rounded-3xl shadow-lux p-6 border border-lux-light/50">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 rounded-full bg-lux-bg text-lux-dark flex items-center justify-center mr-4 border border-lux-light">
+                        <i class="fas fa-train text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-lux-black font-serif">JR 關西廣域周遊券</h3>
+                </div>
+                <p class="text-sm text-lux-dark leading-relaxed">
+                    前往「天橋立」的神器。京都往返天橋立特急單趟約 4,800 日圓，幾乎一趟來回就回本。<br><br>
+                    <b class="text-lux-gold">💡 提示：</b> 跨城至大阪、前往 USJ，或搭乘機場 HARUKA 特急皆可使用。
+                </p>
+            </article>
+        </section>
+
+        <!-- ==================== TAB 3: WALLET (大按鈕計算機記帳) ==================== -->
+        <section id="tab-wallet" class="tab-content max-w-lg mx-auto p-4 flex flex-col min-h-full">
+            
+            <div class="px-2 mb-4 flex justify-between items-end">
+                <div>
+                    <h2 class="text-3xl font-serif font-black text-lux-black">Wallet</h2>
+                    <p class="text-xs text-lux-gray tracking-widest uppercase mt-1">一秒記帳</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-[10px] text-lux-gray uppercase tracking-widest font-bold">總花費</p>
+                    <p id="total-twd" class="text-xl font-black text-lux-gold font-serif leading-none">NT$ 0</p>
+                </div>
+            </div>
+
+            <!-- Big Calculator -->
+            <div class="bg-lux-card rounded-3xl shadow-lux p-5 border border-lux-light/50 mb-6 flex-shrink-0">
+                
+                <!-- Display Screen -->
+                <div class="bg-lux-black rounded-2xl p-5 text-right mb-4 relative overflow-hidden">
+                    <div class="absolute -left-6 -top-6 w-20 h-20 bg-lux-dark rounded-full opacity-50"></div>
+                    <!-- Expression -->
+                    <div class="text-lux-gray text-sm font-sans tracking-wider h-5 mb-1" id="calc-exp"></div>
+                    <!-- JPY Total -->
+                    <div class="text-white text-4xl font-black font-serif tracking-tight flex justify-end items-baseline">
+                        <span class="text-xl mr-2 text-lux-gold">¥</span>
+                        <span id="calc-jpy">0</span>
+                    </div>
+                    <!-- TWD Converted -->
+                    <div class="text-lux-gold text-sm font-bold tracking-wider mt-1 opacity-90">
+                        NT$ <span id="calc-twd">0</span>
+                    </div>
+                </div>
+
+                <!-- Instant Save Categories -->
+                <div class="flex space-x-2 overflow-x-auto no-scrollbar mb-4 pb-1">
+                    <button onclick="saveExpense('🛍️ 購物')" class="shrink-0 bg-lux-bg border border-lux-light text-lux-black px-4 py-2 rounded-xl text-xs font-bold hover:bg-lux-light transition-colors whitespace-nowrap active:scale-95">🛍️ 購物</button>
+                    <button onclick="saveExpense('🍽️ 飲食')" class="shrink-0 bg-lux-bg border border-lux-light text-lux-black px-4 py-2 rounded-xl text-xs font-bold hover:bg-lux-light transition-colors whitespace-nowrap active:scale-95">🍽️ 飲食</button>
+                    <button onclick="saveExpense('🚆 交通')" class="shrink-0 bg-lux-bg border border-lux-light text-lux-black px-4 py-2 rounded-xl text-xs font-bold hover:bg-lux-light transition-colors whitespace-nowrap active:scale-95">🚆 交通</button>
+                    <button onclick="saveExpense('🎫 門票')" class="shrink-0 bg-lux-bg border border-lux-light text-lux-black px-4 py-2 rounded-xl text-xs font-bold hover:bg-lux-light transition-colors whitespace-nowrap active:scale-95">🎫 門票</button>
+                    <button onclick="saveExpense('📦 其他')" class="shrink-0 bg-lux-bg border border-lux-light text-lux-black px-4 py-2 rounded-xl text-xs font-bold hover:bg-lux-light transition-colors whitespace-nowrap active:scale-95">📦 其他</button>
+                </div>
+
+                <!-- Keypad -->
+                <div class="grid grid-cols-4 gap-3 h-48">
+                    <button onclick="calcInput('7')" class="calc-btn bg-lux-bg rounded-xl text-xl font-bold text-lux-black transition-colors">7</button>
+                    <button onclick="calcInput('8')" class="calc-btn bg-lux-bg rounded-xl text-xl font-bold text-lux-black transition-colors">8</button>
+                    <button onclick="calcInput('9')" class="calc-btn bg-lux-bg rounded-xl text-xl font-bold text-lux-black transition-colors">9</button>
+                    <button onclick="calcInput('C')" class="calc-btn bg-lux-light rounded-xl text-sm font-bold text-red-500 transition-colors">C</button>
+                    
+                    <button onclick="calcInput('4')" class="calc-btn bg-lux-bg rounded-xl text-xl font-bold text-lux-black transition-colors">4</button>
+                    <button onclick="calcInput('5')" class="calc-btn bg-lux-bg rounded-xl text-xl font-bold text-lux-black transition-colors">5</button>
+                    <button onclick="calcInput('6')" class="calc-btn bg-lux-bg rounded-xl text-xl font-bold text-lux-black transition-colors">6</button>
+                    <button onclick="calcInput('+')" class="calc-btn-op bg-lux-gold text-white rounded-xl text-2xl font-bold transition-colors shadow-sm">+</button>
+                    
+                    <button onclick="calcInput('1')" class="calc-btn bg-lux-bg rounded-xl text-xl font-bold text-lux-black transition-colors">1</button>
+                    <button onclick="calcInput('2')" class="calc-btn bg-lux-bg rounded-xl text-xl font-bold text-lux-black transition-colors">2</button>
+                    <button onclick="calcInput('3')" class="calc-btn bg-lux-bg rounded-xl text-xl font-bold text-lux-black transition-colors">3</button>
+                    <button onclick="calcInput('-')" class="calc-btn-op bg-lux-gold text-white rounded-xl text-2xl font-bold transition-colors shadow-sm">-</button>
+                    
+                    <button onclick="calcInput('00')" class="calc-btn bg-lux-bg rounded-xl text-lg font-bold text-lux-black transition-colors">00</button>
+                    <button onclick="calcInput('0')" class="calc-btn bg-lux-bg rounded-xl text-xl font-bold text-lux-black transition-colors">0</button>
+                    <button onclick="calcInput('<')" class="calc-btn bg-lux-bg rounded-xl text-lg font-bold text-lux-black transition-colors"><i class="fas fa-backspace"></i></button>
+                    <button onclick="calcInput('=')" class="calc-btn-op bg-lux-black text-white rounded-xl text-2xl font-bold transition-colors shadow-sm">=</button>
+                </div>
+            </div>
+
+            <div class="px-2 mb-2 flex justify-between items-center">
+                <h3 class="text-sm font-bold text-lux-black tracking-widest">近期紀錄</h3>
+            </div>
+            
+            <!-- Expense List Mini -->
+            <div id="expense-list-mini" class="space-y-3 pb-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: LISTS (清單) ==================== -->
+        <section id="tab-lists" class="tab-content p-4 h-full flex flex-col max-w-lg mx-auto">
+            <div class="px-2 mb-6">
+                <h2 class="text-3xl font-serif font-black text-lux-black">Memos</h2>
+                <p class="text-xs text-lux-gray tracking-widest uppercase mt-1">代購與許願清單</p>
+            </div>
+            
+            <textarea id="memo-input" class="w-full flex-1 bg-lux-card shadow-lux border border-lux-light/50 rounded-3xl p-6 text-sm font-medium focus:border-lux-gold outline-none resize-none mb-6 leading-relaxed" placeholder="在這裡記下想買的東西或店家網址...&#10;輸入網址會自動轉換為精美的按鈕。"></textarea>
+            
+            <div class="flex-1 overflow-y-auto mb-4">
+                <p class="text-[10px] tracking-widest text-lux-gray uppercase mb-3 font-bold pl-2">目前紀錄</p>
+                <div id="memo-display" class="bg-transparent text-sm font-medium whitespace-pre-wrap leading-relaxed min-h-[50px] text-lux-dark px-2 pb-4">
+                </div>
+            </div>
+
+            <!-- Unified Long Button -->
+            <div class="mt-auto pt-2 pb-2">
+                <button onclick="saveMemo()" class="w-full bg-lux-black text-white font-bold py-4 rounded-2xl shadow-lux hover:bg-lux-dark active:scale-[0.98] transition-all duration-300 tracking-widest text-sm flex justify-center items-center">
+                    <i class="fas fa-save mr-2"></i> 儲存清單
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: INFO (資訊) ==================== -->
+        <section id="tab-info" class="tab-content p-4 space-y-6 max-w-lg mx-auto">
+            <div class="px-2 mb-2">
+                <h2 class="text-3xl font-serif font-black text-lux-black">Info</h2>
+                <p class="text-xs text-lux-gray tracking-widest uppercase mt-1">航班與實用資訊</p>
+            </div>
+
+            <!-- Flight Info Card -->
+            <div class="bg-lux-black rounded-3xl p-6 shadow-lux text-white relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-40 h-40 bg-lux-dark rounded-full"></div>
+                <div class="absolute -left-10 -bottom-10 w-24 h-24 bg-lux-dark rounded-full"></div>
+                
+                <div class="relative z-10">
+                    <h3 class="text-[10px] tracking-[0.2em] text-lux-gold uppercase font-bold mb-4">Flight Details</h3>
+                    
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 mb-3 border border-white/10">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold tracking-widest text-white/70">3/1 (SUN)</span>
+                            <span class="text-[10px] bg-lux-gold px-2 py-1 rounded text-white font-bold tracking-widest">中華航空 CI156</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="text-center">
+                                <div class="text-3xl font-serif font-black">TPE</div>
+                                <div class="text-xs text-white/70 mt-1">06:10</div>
+                            </div>
+                            <div class="flex-1 px-4 flex flex-col items-center justify-center">
+                                <i class="fas fa-plane text-lux-gold mb-2"></i>
+                                <div class="w-full h-[1px] bg-white/30 border-t border-dashed border-white/30"></div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-serif font-black">KIX</div>
+                                <div class="text-xs text-white/70 mt-1">11:35</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold tracking-widest text-white/70">3/8 (SUN)</span>
+                            <span class="text-[10px] bg-lux-gold px-2 py-1 rounded text-white font-bold tracking-widest">中華航空 CI173</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="text-center">
+                                <div class="text-3xl font-serif font-black">KIX</div>
+                                <div class="text-xs text-white/70 mt-1">19:00</div>
+                            </div>
+                            <div class="flex-1 px-4 flex flex-col items-center justify-center">
+                                <i class="fas fa-plane text-lux-gold mb-2 transform rotate-180"></i>
+                                <div class="w-full h-[1px] bg-white/30 border-t border-dashed border-white/30"></div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-serif font-black">TPE</div>
+                                <div class="text-xs text-white/70 mt-1">21:10</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Taxi Cards -->
+            <div class="space-y-4">
+                <h3 class="text-[10px] font-bold text-lux-gray tracking-widest uppercase pl-2">飯店地址 (給司機看)</h3>
+                
+                <div class="bg-lux-card rounded-3xl p-5 shadow-lux border border-lux-light/50 relative">
+                    <span class="absolute top-5 right-5 bg-lux-bg text-lux-gray text-[10px] font-bold px-2 py-1 rounded-md">Day 1-3 京都</span>
+                    <h4 class="text-base font-bold mb-3 font-serif">京都梅小路 花伝抄</h4>
+                    <div class="bg-lux-bg p-3 rounded-xl border border-lux-light mb-3">
+                        <p class="text-sm font-bold text-lux-black select-all" style="font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;">〒600-8843 京都府京都市下京区朱雀内畑町41-10</p>
+                    </div>
+                    <button onclick="copyText('〒600-8843 京都府京都市下京区朱雀内畑町41-10')" class="w-full bg-white border border-lux-light text-lux-dark font-bold py-3 rounded-xl shadow-sm hover:bg-lux-bg text-xs tracking-widest uppercase"><i class="far fa-copy mr-2 text-lux-gold"></i>複製</button>
+                </div>
+
+                <div class="bg-lux-card rounded-3xl p-5 shadow-lux border border-lux-light/50 relative">
+                    <span class="absolute top-5 right-5 bg-lux-bg text-lux-gray text-[10px] font-bold px-2 py-1 rounded-md">Day 4-7 大阪</span>
+                    <h4 class="text-base font-bold mb-3 font-serif">ホテル日航大阪</h4>
+                    <div class="bg-lux-bg p-3 rounded-xl border border-lux-light mb-3">
+                        <p class="text-sm font-bold text-lux-black select-all" style="font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;">〒542-0086 大阪府大阪市中央区西心斎橋1丁目3-3</p>
+                    </div>
+                    <button onclick="copyText('〒542-0086 大阪府大阪市中央区西心斎橋1丁目3-3')" class="w-full bg-white border border-lux-light text-lux-dark font-bold py-3 rounded-xl shadow-sm hover:bg-lux-bg text-xs tracking-widest uppercase"><i class="far fa-copy mr-2 text-lux-gold"></i>複製</button>
+                </div>
+            </div>
+
+            <!-- Links & Emergency -->
+            <div class="grid grid-cols-2 gap-4">
+                <a href="https://vjw-lp.digital.go.jp/zh-hant/" target="_blank" class="bg-lux-card rounded-3xl p-4 shadow-lux border border-lux-light/50 flex items-center justify-center active:bg-lux-bg">
+                    <i class="fas fa-qrcode text-lg text-lux-gold mr-3"></i>
+                    <span class="text-xs font-bold text-lux-dark tracking-widest">Visit Japan</span>
+                </a>
+                <a href="tel:110" class="bg-red-50/50 rounded-3xl p-4 border border-red-100 flex items-center justify-center active:bg-red-100">
+                    <i class="fas fa-phone-alt text-lg text-red-400 mr-3"></i>
+                    <span class="text-xs font-bold text-red-600 tracking-widest">緊急報警</span>
+                </a>
+            </div>
+            
+            <div class="text-center pb-6 pt-6">
+                <button onclick="clearAllData()" class="text-[10px] font-bold text-lux-gray/50 hover:text-red-500 transition px-4 py-2 uppercase tracking-widest">重置所有應用程式資料</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Floating Calculator Button (FAB) -->
+    <button onclick="toggleGlobalCalc()" class="fab-btn fixed bottom-[90px] right-5 w-14 h-14 bg-lux-gold text-white rounded-full shadow-lux-float flex items-center justify-center z-40">
+        <i class="fas fa-calculator text-xl"></i>
+    </button>
+
+    <!-- Global Floating Calculator Modal -->
+    <div id="global-calc-modal" class="fixed inset-0 modal-overlay z-50 hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-lux-card w-full max-w-xs rounded-3xl p-6 shadow-2xl relative border border-lux-light/50 scale-95 transition-transform duration-300" id="global-calc-inner">
+            <button onclick="toggleGlobalCalc()" class="absolute top-4 right-4 w-8 h-8 bg-lux-bg rounded-full text-lux-gray flex items-center justify-center"><i class="fas fa-times"></i></button>
+            <h3 class="text-lg font-serif font-black text-lux-black mb-1">匯率換算</h3>
+            <div class="text-xs text-lux-gray mb-5">1 JPY = <input type="number" id="global-rate" class="w-12 bg-transparent text-lux-gold font-bold outline-none border-b border-lux-gold" onchange="syncRates(this.value)"> TWD</div>
+            
+            <div class="space-y-4">
+                <div class="bg-lux-bg p-4 rounded-2xl border border-lux-light/50">
+                    <label class="text-[10px] text-lux-gray font-bold uppercase block mb-1">日圓 (JPY)</label>
+                    <div class="flex items-center">
+                        <span class="text-lux-gray font-bold mr-2 text-lg">¥</span>
+                        <input type="number" id="global-jpy" class="w-full bg-transparent font-black text-3xl text-lux-black outline-none" placeholder="0" oninput="globalConvert('jpy')">
+                    </div>
+                </div>
+                <div class="bg-lux-black p-4 rounded-2xl shadow-lux">
+                    <label class="text-[10px] text-white/70 font-bold uppercase block mb-1">台幣 (TWD)</label>
+                    <div class="flex items-center text-lux-gold">
+                        <span class="font-bold mr-2 text-lg">NT$</span>
+                        <input type="number" id="global-twd" class="w-full bg-transparent font-black text-3xl outline-none" placeholder="0" oninput="globalConvert('twd')">
+                    </div>
+                </div>
+            </div>
+            <button onclick="toggleGlobalCalc()" class="w-full mt-6 bg-lux-bg text-lux-black font-bold py-3 rounded-xl text-sm tracking-widest">關閉</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="glass-nav fixed bottom-0 w-full pb-safe z-30">
+        <div class="flex justify-around items-center h-[72px] max-w-lg mx-auto px-2 relative">
+            <button onclick="switchTab('plan', this)" class="nav-item active flex flex-col items-center justify-center w-full h-full text-lux-gray">
+                <i class="fas fa-compass text-[20px] mb-1"></i>
+                <span class="text-[9px] font-black tracking-widest uppercase">Plan</span>
+            </button>
+            <button onclick="switchTab('guide', this)" class="nav-item flex flex-col items-center justify-center w-full h-full text-lux-gray">
+                <i class="fas fa-book-open text-[20px] mb-1"></i>
+                <span class="text-[9px] font-black tracking-widest uppercase">Guide</span>
+            </button>
+            <button onclick="switchTab('wallet', this)" class="nav-item flex flex-col items-center justify-center w-full h-full text-lux-gray">
+                <i class="fas fa-wallet text-[20px] mb-1"></i>
+                <span class="text-[9px] font-black tracking-widest uppercase">Wallet</span>
+            </button>
+            <button onclick="switchTab('lists', this)" class="nav-item flex flex-col items-center justify-center w-full h-full text-lux-gray">
+                <i class="fas fa-clipboard-list text-[20px] mb-1"></i>
+                <span class="text-[9px] font-black tracking-widest uppercase">Memo</span>
+            </button>
+            <button onclick="switchTab('info', this)" class="nav-item flex flex-col items-center justify-center w-full h-full text-lux-gray">
+                <i class="fas fa-info-circle text-[20px] mb-1"></i>
+                <span class="text-[9px] font-black tracking-widest uppercase">Info</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== EDIT EVENT MODAL ==================== -->
+    <div id="edit-modal" class="fixed inset-0 modal-overlay z-50 hidden flex items-end sm:items-center justify-center sm:p-4 pb-0">
+        <div class="bg-lux-card w-full max-w-sm max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative rounded-t-3xl sm:rounded-3xl border border-lux-light/50 transform transition-transform translate-y-full" id="edit-modal-inner">
+            <div class="w-12 h-1.5 bg-lux-light rounded-full mx-auto mb-6 sm:hidden"></div>
+            <button onclick="closeEditModal()" class="absolute top-6 right-6 w-8 h-8 bg-lux-bg rounded-full text-lux-gray hover:text-lux-black flex items-center justify-center"><i class="fas fa-times text-sm"></i></button>
+            
+            <h3 class="text-xl font-serif font-black mb-6 text-lux-black" id="modal-title">編輯行程</h3>
+            
+            <div class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold text-lux-gray mb-1 tracking-widest">時間</label>
+                        <input type="time" id="edit-time" class="w-full bg-lux-bg rounded-xl p-3 text-sm font-bold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-lux-gray mb-1 tracking-widest">圖示</label>
+                        <select id="edit-icon" class="w-full bg-lux-bg rounded-xl p-3 text-sm font-bold outline-none">
+                            <option value="fa-map-marker-alt">📍 地標</option>
+                            <option value="fa-train">🚆 交通</option>
+                            <option value="fa-shopping-bag">🛍️ 購物</option>
+                            <option value="fa-utensils">🍽️ 餐廳</option>
+                            <option value="fa-plane">✈️ 飛機</option>
+                            <option value="fa-bed">🛏️ 住宿</option>
+                            <option value="fa-camera">📷 景點</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-[10px] font-bold text-lux-gray mb-1 tracking-widest">標題</label>
+                    <input type="text" id="edit-title" placeholder="例如: 抵達機場" class="w-full bg-lux-bg rounded-xl p-3 text-sm font-bold outline-none">
+                </div>
+                
+                <div>
+                    <label class="block text-[10px] font-bold text-lux-gray mb-1 tracking-widest">說明與備註</label>
+                    <textarea id="edit-desc" rows="2" class="w-full bg-lux-bg rounded-xl p-3 text-sm outline-none resize-none"></textarea>
+                </div>
+                
+                <div class="pt-2">
+                    <label class="flex items-center space-x-3 bg-lux-bg p-4 rounded-xl">
+                        <input type="checkbox" id="edit-highlight" class="w-5 h-5 accent-lux-gold rounded">
+                        <span class="text-xs font-bold text-lux-black tracking-widest">設為重點行程 (金框標示)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Unified Long Button (Modal) -->
+            <div class="mt-8 space-y-3 pb-safe">
+                <button onclick="saveEvent()" class="w-full bg-lux-black text-white rounded-2xl py-4 text-sm font-bold tracking-widest shadow-lux hover:bg-lux-dark transition active:scale-[0.98]">儲存</button>
+                <button id="btn-delete-event" onclick="deleteEvent()" class="w-full bg-transparent text-red-500 py-3 text-xs font-bold tracking-widest transition">刪除此行程</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Message Toast -->
+    <div id="toast" class="fixed top-safe mt-4 left-1/2 transform -translate-x-1/2 bg-lux-dark/90 backdrop-blur-md text-white px-6 py-3 rounded-full shadow-lux-float font-bold text-[10px] tracking-widest uppercase z-[100] transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none flex items-center">
+        <i class="fas fa-check text-lux-gold mr-2"></i>
+        <span id="toast-msg">Message</span>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. Data Definition (Clean Text-only)
+        // ==========================================
+        const defaultItinerary = [
+            {
+                day: 1, date: '3/1', week: 'SUN', title: '抵達京都、啟程放鬆', location: 'kyoto',
+                events: [
+                    { time: '06:10', title: '班機起飛', desc: '桃園機場 TPE (中華航空 CI156)', icon: 'fa-plane', highlight: true },
+                    { time: '12:30', title: '關西機場作業', desc: '換「JR關西廣域5日券」。寄大件行李至京都飯店。', icon: 'fa-ticket-alt' },
+                    { time: '14:00', title: '搭乘 HARUKA', desc: '舒適前往京都車站 (約 75 分鐘)。', icon: 'fa-train' },
+                    { time: '15:15', title: 'AEON MALL 採買', desc: '購買零食與日用品。', icon: 'fa-shopping-bag' },
+                    { time: '18:00', title: '晚餐：空蟬亭', desc: '京都第一餐，熟成豬排 (建議預約)。', icon: 'fa-utensils', highlight: true },
+                    { time: '19:30', title: '入住飯店', desc: '京都梅小路花傳抄。', icon: 'fa-bed' }
+                ]
+            },
+            {
+                day: 2, date: '3/2', week: 'MON', title: '和服體驗與古都爆買', location: 'kyoto',
+                events: [
+                    { time: '08:30', title: '和服著裝', desc: 'Kyoto Kimono Rental Rei 挑選款式與妝髮。', icon: 'fa-camera' },
+                    { time: '13:00', title: '午餐：三嶋亭 本店', desc: '換回便服，享用百年和牛壽喜燒。', icon: 'fa-utensils', highlight: true },
+                    { time: '14:50', title: '清水寺周邊散策', desc: '搭車至高處，沿三年坂、二年坂往下逛。', icon: 'fa-map-marker-alt' },
+                    { time: '17:00', title: '河原町商圈', desc: 'Human Made, 新風館, 藤井大丸等。', icon: 'fa-shopping-bag', highlight: true },
+                    { time: '20:30', title: '晚餐：六角 ace', desc: '超人氣創意居酒屋。', icon: 'fa-utensils' }
+                ]
+            },
+            {
+                day: 3, date: '3/3', week: 'TUE', title: '海之京都：天橋立', location: 'kyoto',
+                events: [
+                    { time: '08:38', title: 'JR 特急 Hashidate', desc: '用廣域券回本！京都車站出發。', icon: 'fa-train', highlight: true },
+                    { time: '11:00', title: '天橋立 View Land', desc: '飛龍觀奇景，搭單人吊椅上山。', icon: 'fa-camera' },
+                    { time: '14:35', title: '伊根舟屋', desc: '漫步欣賞，遊覽船餵海鷗。', icon: 'fa-map-marker-alt' }
+                ]
+            },
+            {
+                day: 4, date: '3/4', week: 'WED', title: '跨城轉移與達摩祈福', location: 'osaka',
+                events: [
+                    { time: '10:30', title: '勝尾寺', desc: '滿山滿谷的祈福達摩。', icon: 'fa-camera', highlight: true },
+                    { time: '15:00', title: '梅田逛街', desc: 'LUCUA 或 Grand Front Osaka 買爆。', icon: 'fa-shopping-bag' },
+                    { time: '18:00', title: '入住大阪日航酒店', desc: '心齋橋站直結。', icon: 'fa-bed' }
+                ]
+            },
+            {
+                day: 5, date: '3/5', week: 'THU', title: 'USJ 終極時間軸', location: 'osaka',
+                events: [
+                    { time: '06:40', title: '出發 USJ', desc: '搭計程車直達避免擁擠。', icon: 'fa-taxi' },
+                    { time: '08:00', title: '直衝飛天翼龍', desc: '並用APP抽瑪利歐傍晚整理券。', icon: 'fa-star', highlight: true },
+                    { time: '11:40', title: '第一進瑪利歐', desc: '快通玩大金剛瘋狂礦車。', icon: 'fa-gamepad', highlight: true },
+                    { time: '17:30', title: '第二進瑪利歐', desc: '憑整理券進入賞夜景。', icon: 'fa-camera' }
+                ]
+            },
+            {
+                day: 6, date: '3/6', week: 'FRI', title: '南區潮流與夜間狂飆', location: 'osaka',
+                events: [
+                    { time: '11:00', title: '美國村 & 橘子街', desc: 'Stüssy 等潮牌補貨。', icon: 'fa-shopping-bag' },
+                    { time: '16:15', title: '難波八阪神社', desc: '拍攝巨型獅子頭。', icon: 'fa-camera' },
+                    { time: '17:00', title: '晚餐：牛舌的檸檬', desc: '吃飽準備去開車。', icon: 'fa-utensils', highlight: true },
+                    { time: '19:00', title: '跑跑卡丁車', desc: '新世界區域街頭狂飆 (需國際駕照)。', icon: 'fa-car', highlight: true }
+                ]
+            },
+            {
+                day: 7, date: '3/7', week: 'SAT', title: '梅田高端與天滿在地', location: 'osaka',
+                events: [
+                    { time: '10:00', title: '阪急男士館/大丸', desc: '一早進去買精品。', icon: 'fa-shopping-bag', highlight: true },
+                    { time: '12:00', title: 'KITH Osaka', desc: 'Grand Front 北館朝聖。', icon: 'fa-shopping-bag' },
+                    { time: '15:00', title: '天神橋筋商店街', desc: '日本最長商店街體驗庶民生活。', icon: 'fa-walking' },
+                    { time: '16:00', title: '天滿市場', desc: '充滿活力的生鮮市場。', icon: 'fa-store' }
+                ]
+            },
+            {
+                day: 8, date: '3/8', week: 'SUN', title: '最終血拼與返台', location: 'osaka',
+                events: [
+                    { time: '08:00', title: '寄送行李', desc: '交特工寄往KIX。', icon: 'fa-suitcase' },
+                    { time: '12:40', title: '臨空城 Outlets', desc: '把握最後幾小時買爆！', icon: 'fa-shopping-bag', highlight: true },
+                    { time: '19:00', title: '班機起飛', desc: '滿載而歸 (中華航空 CI173)。', icon: 'fa-plane', highlight: true }
+                ]
+            }
+        ];
+
+        // Mock Weather Data
+        const weatherData = {
+            'kyoto': [
+                { desc: '晴時多雲', temp: '12°', hl: 'L:5° H:14°', icon: 'fa-cloud-sun' },
+                { desc: '晴天', temp: '14°', hl: 'L:6° H:16°', icon: 'fa-sun' },
+                { desc: '多雲', temp: '10°', hl: 'L:4° H:12°', icon: 'fa-cloud' },
+            ],
+            'osaka': [
+                { desc: '晴天', temp: '15°', hl: 'L:7° H:17°', icon: 'fa-sun' },
+                { desc: '多雲時晴', temp: '16°', hl: 'L:8° H:18°', icon: 'fa-cloud-sun' },
+                { desc: '陣雨', temp: '13°', hl: 'L:9° H:14°', icon: 'fa-cloud-rain' },
+                { desc: '晴天', temp: '17°', hl: 'L:8° H:19°', icon: 'fa-sun' },
+                { desc: '晴時多雲', temp: '16°', hl: 'L:7° H:18°', icon: 'fa-cloud-sun' },
+            ]
+        };
+
+        let appItinerary = [];
+        let activeDay = 1;
+        let currentEditDay = 1;
+        let currentEditIndex = -1;
+
+        // Wallet Calculator State
+        let calcExp = "0";
+        let isEvaluated = false;
+
+        let expenses = JSON.parse(localStorage.getItem('trip_expenses_v7')) || [];
+        let savedMemo = localStorage.getItem('trip_memo_v7') || '';
+        let exchangeRate = parseFloat(localStorage.getItem('trip_rate_v7')) || 0.215;
+
+        // ==========================================
+        // 2. Initialization & UI
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initItineraryData();
+            document.getElementById('base-rate').value = exchangeRate;
+            document.getElementById('global-rate').value = exchangeRate;
+            renderDaySelector();
+            renderTimeline(activeDay);
+            renderExpensesMini();
+            loadMemoData();
+        });
+
+        function initItineraryData() {
+            const localData = localStorage.getItem('trip_itinerary_v7');
+            if (localData) { appItinerary = JSON.parse(localData); } 
+            else { 
+                appItinerary = JSON.parse(JSON.stringify(defaultItinerary));
+                localStorage.setItem('trip_itinerary_v7', JSON.stringify(appItinerary));
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = message;
+            toast.classList.remove('opacity-0', 'translate-y-[-20px]');
+            setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-[-20px]'); }, 2000);
+        }
+
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            btnElement.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try { document.execCommand('copy'); showToast('已複製'); } 
+            catch (err) {} 
+            finally { document.body.removeChild(textarea); }
+        }
+
+        // ==========================================
+        // 3. PLAN Tab (Clean UI + Weather)
+        // ==========================================
+        function renderDaySelector() {
+            const container = document.getElementById('day-selector');
+            container.innerHTML = '';
+            appItinerary.forEach(data => {
+                const isActive = data.day === activeDay;
+                const btn = document.createElement('button');
+                btn.className = `shrink-0 px-5 py-3 rounded-full flex flex-col items-center justify-center font-bold transition-all duration-300 ${isActive ? 'bg-lux-black text-white shadow-lux transform scale-105' : 'bg-white text-lux-gray border border-lux-light hover:bg-lux-bg'}`;
+                btn.onclick = () => { activeDay = data.day; renderDaySelector(); renderTimeline(activeDay); };
+                btn.innerHTML = `<span class="text-[10px] tracking-widest uppercase mb-0.5 ${isActive ? 'text-lux-gold' : ''}">Day ${data.day}</span><span class="text-sm font-serif tracking-wider">${data.date}</span>`;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderTimeline(dayNumber) {
+            const headerContainer = document.getElementById('day-header-container');
+            const container = document.getElementById('timeline-container');
+            const data = appItinerary.find(d => d.day === dayNumber);
+            if (!data) return;
+
+            // Weather Logic
+            const locKey = data.location || 'osaka';
+            const wIdx = (dayNumber - 1) % weatherData[locKey].length;
+            const weather = weatherData[locKey][wIdx];
+            const locName = locKey === 'kyoto' ? '京都 Kyoto' : '大阪 Osaka';
+
+            headerContainer.innerHTML = `
+                <!-- Weather Widget -->
+                <div class="bg-lux-card rounded-2xl p-4 flex justify-between items-center shadow-sm border border-lux-light mb-5">
+                    <div class="flex items-center">
+                        <i class="fas ${weather.icon} text-lux-gold text-2xl mr-4"></i>
+                        <div>
+                            <span class="text-sm font-bold block text-lux-black tracking-wide">${locName}</span>
+                            <span class="text-xs text-lux-gray">${weather.desc}</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xl font-black font-serif text-lux-black">${weather.temp}</span>
+                        <span class="text-[10px] text-lux-gray block tracking-wider">${weather.hl}</span>
+                    </div>
+                </div>
+                <!-- Title -->
+                <div class="text-center">
+                    <span class="text-[10px] tracking-[0.2em] text-lux-gray font-bold uppercase mb-1 block">${data.date} / ${data.week}</span>
+                    <h2 class="text-2xl font-black font-serif text-lux-black tracking-wide">${data.title}</h2>
+                </div>
+            `;
+
+            if(data.events.length === 0) {
+                container.innerHTML = `<div class="text-center text-lux-gray tracking-widest text-xs py-10 bg-white rounded-3xl border border-dashed border-lux-light uppercase">No Events</div>`;
+                return;
+            }
+
+            let html = '<div class="relative before:absolute before:inset-0 before:ml-[1.2rem] before:-translate-x-px before:h-full before:w-[2px] before:bg-lux-light space-y-5">';
+            data.events.forEach((event, index) => {
+                const isHighlight = event.highlight;
+                const dotColor = isHighlight ? 'bg-lux-gold border-white shadow-sm' : 'bg-lux-light border-white';
+                const cardBorder = isHighlight ? 'border-lux-gold shadow-lux-float ring-1 ring-lux-gold/20' : 'border-lux-light shadow-sm';
+                
+                html += `
+                    <div class="relative flex items-start group">
+                        <div class="absolute left-0 w-3.5 h-3.5 rounded-full border-[3px] box-content ${dotColor} mt-4 z-10 ml-2.5"></div>
+                        <div class="ml-12 w-full">
+                            <div class="p-5 bg-white rounded-3xl border ${cardBorder} relative">
+                                <button onclick="openEditModal(${data.day}, ${index})" class="absolute top-4 right-4 text-lux-gray hover:text-lux-gold transition">
+                                    <i class="fas fa-pen text-xs"></i>
+                                </button>
+                                <div class="flex items-center mb-2">
+                                    <span class="text-sm font-black ${isHighlight ? 'text-lux-gold' : 'text-lux-black'} tracking-widest mr-3 font-serif">${event.time}</span>
+                                    <i class="fas ${event.icon} text-lux-gray/60 text-sm"></i>
+                                </div>
+                                <h3 class="font-bold text-lg leading-snug text-lux-black">${event.title}</h3>
+                                ${event.desc ? `<p class="text-[13px] text-lux-gray mt-1.5 leading-relaxed">${event.desc}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // ==========================================
+        // 4. Modal (Add/Edit)
+        // ==========================================
+        function openEditModal(day, index) {
+            currentEditDay = day;
+            currentEditIndex = index;
+            const dayData = appItinerary.find(d => d.day === day);
+            const modal = document.getElementById('edit-modal');
+            const modalInner = document.getElementById('edit-modal-inner');
+            
+            if (index === -1) {
+                document.getElementById('modal-title').innerText = '新增行程';
+                document.getElementById('edit-time').value = '12:00';
+                document.getElementById('edit-title').value = '';
+                document.getElementById('edit-desc').value = '';
+                document.getElementById('edit-icon').value = 'fa-map-marker-alt';
+                document.getElementById('edit-highlight').checked = false;
+                document.getElementById('btn-delete-event').style.display = 'none';
+            } else {
+                document.getElementById('modal-title').innerText = '編輯行程';
+                const ev = dayData.events[index];
+                document.getElementById('edit-time').value = ev.time || '12:00';
+                document.getElementById('edit-title').value = ev.title || '';
+                document.getElementById('edit-desc').value = ev.desc || '';
+                document.getElementById('edit-icon').value = ev.icon || 'fa-map-marker-alt';
+                document.getElementById('edit-highlight').checked = ev.highlight || false;
+                document.getElementById('btn-delete-event').style.display = 'block';
+            }
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => { modalInner.classList.remove('translate-y-full'); }, 10);
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('edit-modal');
+            const modalInner = document.getElementById('edit-modal-inner');
+            modalInner.classList.add('translate-y-full');
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
+
+        function saveEvent() {
+            const timeVal = document.getElementById('edit-time').value;
+            const titleVal = document.getElementById('edit-title').value.trim();
+            if(!timeVal || !titleVal) { showToast('請填寫時間與標題'); return; }
+
+            const dayData = appItinerary.find(d => d.day === currentEditDay);
+            const newEv = {
+                time: timeVal,
+                title: titleVal,
+                desc: document.getElementById('edit-desc').value.trim(),
+                icon: document.getElementById('edit-icon').value,
+                highlight: document.getElementById('edit-highlight').checked
+            };
+
+            if (currentEditIndex === -1) { dayData.events.push(newEv); } 
+            else { dayData.events[currentEditIndex] = newEv; }
+
+            dayData.events.sort((a, b) => a.time.localeCompare(b.time));
+            localStorage.setItem('trip_itinerary_v7', JSON.stringify(appItinerary));
+            closeEditModal();
+            renderTimeline(currentEditDay);
+            showToast('儲存成功');
+        }
+
+        function deleteEvent() {
+            if(confirm('確定要刪除嗎？')) {
+                const dayData = appItinerary.find(d => d.day === currentEditDay);
+                dayData.events.splice(currentEditIndex, 1);
+                localStorage.setItem('trip_itinerary_v7', JSON.stringify(appItinerary));
+                closeEditModal();
+                renderTimeline(currentEditDay);
+                showToast('已刪除');
+            }
+        }
+
+        // ==========================================
+        // 5. WALLET - Big Calculator Logic
+        // ==========================================
+        function updateBaseRate() {
+            exchangeRate = parseFloat(document.getElementById('base-rate').value) || 0.215;
+            localStorage.setItem('trip_rate_v7', exchangeRate);
+            document.getElementById('global-rate').value = exchangeRate;
+            updateCalcDisplay();
+            renderExpensesMini();
+            showToast('匯率更新');
+        }
+
+        function calcInput(val) {
+            if (val === 'C') {
+                calcExp = "0";
+                isEvaluated = false;
+            } else if (val === '<') {
+                if(isEvaluated) { calcExp = "0"; isEvaluated = false; }
+                else { calcExp = calcExp.length > 1 ? calcExp.slice(0, -1) : "0"; }
+            } else if (val === '=') {
+                evaluateCalc();
+            } else if (['+','-'].includes(val)) {
+                if(isEvaluated) isEvaluated = false;
+                const lastChar = calcExp.slice(-1);
+                if (['+','-'].includes(lastChar)) { calcExp = calcExp.slice(0, -1) + val; } 
+                else { calcExp += val; }
+            } else { // Numbers
+                if(isEvaluated) { calcExp = val; isEvaluated = false; }
+                else { calcExp = calcExp === "0" ? val : calcExp + val; }
+            }
+            updateCalcDisplay();
+        }
+
+        function evaluateCalc() {
+            try {
+                // simple sanitize
+                let safeExp = calcExp.replace(/[^0-9+\-]/g, '');
+                if (safeExp.endsWith('+') || safeExp.endsWith('-')) safeExp = safeExp.slice(0, -1);
+                const res = new Function('return ' + (safeExp || "0"))();
+                calcExp = res.toString();
+                isEvaluated = true;
+            } catch (e) {
+                calcExp = "0";
+            }
+            updateCalcDisplay();
+        }
+
+        function updateCalcDisplay() {
+            document.getElementById('calc-exp').innerText = calcExp;
+            
+            // Calculate current total
+            let currentJpy = 0;
+            try {
+                let safeExp = calcExp.replace(/[^0-9+\-]/g, '');
+                if (safeExp.endsWith('+') || safeExp.endsWith('-')) safeExp = safeExp.slice(0, -1);
+                currentJpy = new Function('return ' + (safeExp || "0"))();
+            } catch (e) {}
+
+            document.getElementById('calc-jpy').innerText = currentJpy.toLocaleString();
+            document.getElementById('calc-twd').innerText = Math.round(currentJpy * exchangeRate).toLocaleString();
+        }
+
+        function saveExpense(category) {
+            evaluateCalc();
+            const jpyAmount = parseInt(calcExp);
+            if (isNaN(jpyAmount) || jpyAmount <= 0) {
+                showToast('請先輸入金額喔');
+                return;
+            }
+
+            const newExpense = {
+                id: Date.now().toString(),
+                name: category,
+                amount: jpyAmount,
+                date: new Date().toLocaleDateString('en-US', {month: 'short', day: 'numeric', hour:'2-digit', minute:'2-digit'})
+            };
+
+            if(expenses.length >= 100) expenses.pop();
+            expenses.unshift(newExpense);
+            
+            localStorage.setItem('trip_expenses_v7', JSON.stringify(expenses));
+            calcExp = "0";
+            updateCalcDisplay();
+            renderExpensesMini();
+            showToast('記帳成功');
+        }
+
+        function deleteExpense(id) {
+            expenses = expenses.filter(exp => exp.id !== id);
+            localStorage.setItem('trip_expenses_v7', JSON.stringify(expenses));
+            renderExpensesMini();
+        }
+
+        function renderExpensesMini() {
+            const listContainer = document.getElementById('expense-list-mini');
+            const totalDisplay = document.getElementById('total-twd');
+            
+            listContainer.innerHTML = '';
+            let totalJpy = 0;
+
+            if (expenses.length === 0) {
+                listContainer.innerHTML = '<p class="text-center text-xs tracking-widest text-lux-gray py-4 uppercase font-bold">尚無紀錄</p>';
+            } else {
+                expenses.forEach(exp => {
+                    totalJpy += exp.amount;
+                    const twd = Math.round(exp.amount * exchangeRate);
+                    // Simplify list view to match requests
+                    listContainer.insertAdjacentHTML('beforeend', `
+                        <div class="bg-white rounded-2xl p-4 flex items-center shadow-sm border border-lux-light">
+                            <div class="w-10 h-10 bg-lux-bg rounded-xl flex items-center justify-center text-lg mr-3">${exp.name.split(' ')[0]}</div>
+                            <div class="flex-1">
+                                <div class="text-[10px] text-lux-gray mb-0.5">${exp.date}</div>
+                                <div class="text-sm font-bold text-lux-black">${exp.name.substring(2)}</div>
+                            </div>
+                            <div class="text-right mr-3">
+                                <div class="text-xs text-lux-gray">¥ ${exp.amount.toLocaleString()}</div>
+                                <div class="text-sm font-black text-lux-gold">NT$ ${twd.toLocaleString()}</div>
+                            </div>
+                            <button onclick="deleteExpense('${exp.id}')" class="text-lux-light hover:text-red-500 p-2"><i class="fas fa-times text-xs"></i></button>
+                        </div>
+                    `);
+                });
+            }
+            totalDisplay.innerText = `NT$ ${Math.round(totalJpy * exchangeRate).toLocaleString()}`;
+        }
+
+        // ==========================================
+        // 6. Global Floating Calculator
+        // ==========================================
+        function toggleGlobalCalc() {
+            const modal = document.getElementById('global-calc-modal');
+            const inner = document.getElementById('global-calc-inner');
+            if (modal.classList.contains('hidden')) {
+                document.getElementById('global-rate').value = exchangeRate;
+                document.getElementById('global-jpy').value = '';
+                document.getElementById('global-twd').value = '';
+                modal.classList.remove('hidden');
+                setTimeout(() => { modal.classList.remove('opacity-0'); inner.classList.remove('scale-95'); }, 10);
+            } else {
+                modal.classList.add('opacity-0'); inner.classList.add('scale-95');
+                setTimeout(() => { modal.classList.add('hidden'); }, 300);
+            }
+        }
+
+        function syncRates(val) {
+            exchangeRate = parseFloat(val) || 0.215;
+            document.getElementById('base-rate').value = exchangeRate;
+            localStorage.setItem('trip_rate_v7', exchangeRate);
+            globalConvert('jpy');
+            updateCalcDisplay();
+            renderExpensesMini();
+        }
+
+        function globalConvert(source) {
+            const jpyInput = document.getElementById('global-jpy');
+            const twdInput = document.getElementById('global-twd');
+            if (source === 'jpy') {
+                const val = parseFloat(jpyInput.value);
+                twdInput.value = isNaN(val) ? '' : Math.round(val * exchangeRate);
+            } else {
+                const val = parseFloat(twdInput.value);
+                jpyInput.value = isNaN(val) ? '' : Math.round(val / exchangeRate);
+            }
+        }
+
+        // ==========================================
+        // 7. LISTS Tab
+        // ==========================================
+        function loadMemoData() {
+            document.getElementById('memo-input').value = savedMemo;
+            renderMemoDisplay();
+        }
+
+        function saveMemo() {
+            savedMemo = document.getElementById('memo-input').value;
+            localStorage.setItem('trip_memo_v7', savedMemo);
+            renderMemoDisplay();
+            showToast('清單已儲存');
+        }
+
+        function renderMemoDisplay() {
+            const display = document.getElementById('memo-display');
+            if (!savedMemo.trim()) {
+                display.innerHTML = '<span class="text-lux-gray text-xs tracking-widest uppercase font-bold pl-2">目前沒有紀錄</span>';
+                return;
+            }
+            let safeText = savedMemo.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            display.innerHTML = safeText.replace(urlRegex, function(url) {
+                return `<a href="${url}" target="_blank" class="inline-flex items-center mt-1 mb-1 px-3 py-1 bg-lux-bg border border-lux-light text-lux-black rounded-lg text-[10px] tracking-widest font-bold uppercase transition active:scale-95"><i class="fas fa-link mr-2 text-lux-gold"></i>開啟連結</a>`;
+            });
+        }
+
+        // ==========================================
+        // 8. Utility Functions
+        // ==========================================
+        function clearAllData() {
+            if(confirm("確定要重置所有資料嗎？這將刪除您自訂的行程與記帳。")) {
+                localStorage.removeItem('trip_itinerary_v7');
+                localStorage.removeItem('trip_expenses_v7');
+                localStorage.removeItem('trip_memo_v7');
+                localStorage.removeItem('trip_rate_v7');
+                window.location.reload(); 
+            }
+        }
+        window.confirm = function(message) {
+             try { return window.prompt(message + "\n\n請輸入 'yes' 確認：")?.toLowerCase() === 'yes'; } 
+             catch(e) { return false; }
+        };
+    </script>
+</body>
+</html>
